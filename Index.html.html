@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Oluwapelumi Irinoye — Marketing & Communications</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #fafaf8;
+      --surface: #f2f1ee;
+      --card: #ffffff;
+      --text-primary: #1a1a18;
+      --text-secondary: #6b6b65;
+      --text-tertiary: #a0a09a;
+      --border: rgba(0,0,0,0.1);
+      --border-md: rgba(0,0,0,0.18);
+      --radius-md: 8px;
+      --radius-lg: 12px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #111110;
+        --surface: #1c1c1a;
+        --card: #1f1f1d;
+        --text-primary: #f0efeb;
+        --text-secondary: #9a9a92;
+        --text-tertiary: #5a5a54;
+        --border: rgba(255,255,255,0.1);
+        --border-md: rgba(255,255,255,0.18);
+      }
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text-primary);
+      line-height: 1.7;
+      font-size: 16px;
+    }
+
+    .wrap {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 0 2rem 6rem;
+    }
+
+    /* NAV */
+    nav {
+      position: sticky;
+      top: 0;
+      background: var(--bg);
+      border-bottom: 0.5px solid var(--border);
+      z-index: 100;
+      padding: 0 2rem;
+    }
+    .nav-inner {
+      max-width: 760px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 52px;
+    }
+    .nav-logo {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-primary);
+      text-decoration: none;
+    }
+    .nav-links {
+      display: flex;
+      gap: 1.5rem;
+      list-style: none;
+    }
+    .nav-links a {
+      font-size: 13px;
+      color: var(--text-secondary);
+      text-decoration: none;
+      transition: color 0.15s;
+    }
+    .nav-links a:hover { color: var(--text-primary); }
+
+    /* HERO */
+    .hero {
+      padding: 4rem 0 3rem;
+      border-bottom: 0.5px solid var(--border);
+      margin-bottom: 3.5rem;
+    }
+    .eyebrow {
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-tertiary);
+      margin-bottom: 1rem;
+    }
+    .hero-name {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(40px, 7vw, 60px);
+      line-height: 1.05;
+      font-weight: 400;
+      margin-bottom: 1.25rem;
+    }
+    .hero-name em {
+      font-style: italic;
+      color: var(--text-secondary);
+    }
+    .hero-tagline {
+      font-size: 17px;
+      font-weight: 300;
+      color: var(--text-secondary);
+      max-width: 560px;
+      margin-bottom: 2.5rem;
+    }
+    .stat-row {
+      display: flex;
+      gap: 3rem;
+      flex-wrap: wrap;
+    }
+    .stat-num {
+      font-family: 'DM Serif Display', serif;
+      font-size: 30px;
+      color: var(--text-primary);
+    }
+    .stat-label {
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    /* SECTIONS */
+    section {
+      margin-bottom: 4rem;
+    }
+    .section-label {
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-tertiary);
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .section-label::after {
+      content: '';
+      flex: 1;
+      height: 0.5px;
+      background: var(--border);
+    }
+
+    /* ABOUT */
+    .pull-quote {
+      font-family: 'DM Serif Display', serif;
+      font-style: italic;
+      font-size: 21px;
+      line-height: 1.5;
+      border-left: 2px solid var(--border-md);
+      padding-left: 1.25rem;
+      margin: 0 0 1.75rem;
+      color: var(--text-primary);
+    }
+    .about-text {
+      font-size: 15px;
+      color: var(--text-secondary);
+      max-width: 640px;
+    }
+    .about-text p + p { margin-top: 1rem; }
+
+    /* WORK */
+    .portfolio-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .portfolio-item {
+      background: var(--card);
+      border: 0.5px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1.25rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+    }
+    .portfolio-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: var(--radius-md);
+      background: var(--surface);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 19px;
+      color: var(--text-secondary);
+    }
+    .portfolio-item-title {
+      font-size: 15px;
+      font-weight: 500;
+      margin-bottom: 4px;
+    }
+    .portfolio-item-desc {
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.55;
+    }
+
+    /* SKILLS */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    @media (max-width: 500px) { .skills-grid { grid-template-columns: 1fr; } }
+    .skill-card {
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      padding: 1.25rem;
+    }
+    .skill-card-title {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      margin-bottom: 0.85rem;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .skill-list { list-style: none; display: flex; flex-direction: column; gap: 7px; }
+    .skill-list li {
+      font-size: 14px;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+    .skill-list li::before {
+      content: '';
+      width: 3px;
+      height: 3px;
+      border-radius: 50%;
+      background: var(--text-tertiary);
+      flex-shrink: 0;
+    }
+
+    /* CONTACT */
+    .contact-body {
+      font-size: 15px;
+      color: var(--text-secondary);
+      margin-bottom: 1.5rem;
+      max-width: 560px;
+    }
+    .contact-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .contact-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      font-family: 'DM Sans', sans-serif;
+      color: var(--text-primary);
+      background: var(--surface);
+      border: 0.5px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 10px 18px;
+      text-decoration: none;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .contact-btn:hover { background: var(--card); border-color: var(--border-md); }
+
+    /* FOOTER */
+    footer {
+      border-top: 0.5px solid var(--border);
+      padding-top: 2rem;
+      font-size: 13px;
+      color: var(--text-tertiary);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="nav-inner">
+      <a href="#" class="nav-logo">Oluwapelumi Irinoye</a>
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#work">Work</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <div class="wrap">
+
+    <div class="hero">
+      <p class="eyebrow">Portfolio — Marketing & Communications</p>
+      <h1 class="hero-name">Oluwapelumi<br><em>Irinoye</em></h1>
+      <p class="hero-tagline">Brand developer and marketing specialist working at the intersection of strategy, storytelling, and creative media.</p>
+      <div class="stat-row">
+        <div class="stat">
+          <div class="stat-num">300+</div>
+          <div class="stat-label">Brands grown</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">5+</div>
+          <div class="stat-label">Industries</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">Full-stack</div>
+          <div class="stat-label">Strategy to execution</div>
+        </div>
+      </div>
+    </div>
+
+    <section id="about">
+      <p class="section-label">About</p>
+      <p class="pull-quote">"When people have big ideas they want to sell to the world, they call me."</p>
+      <div class="about-text">
+        <p>Over the past few years, I've contributed to brand growth by scripting and developing video concepts, providing creative direction for campaigns, editing short-form content, and managing social media pages and communities across different industries.</p>
+        <p>I've been involved in the birth and growth of over 300 brands, helping ideas become clear, visible, and positioned in ways that attract opportunities. Working closely with founders and creatives has strengthened my ability to shape brand narratives and ensure work is distributed effectively to drive growth.</p>
+        <p>I enjoy turning complex challenges into clear direction. I'm naturally collaborative and curious — I love exchanging perspectives and building things that stand the test of time.</p>
+      </div>
+    </section>
+
+    <section id="work">
+      <p class="section-label">Work includes</p>
+      <div class="portfolio-list">
+        <div class="portfolio-item">
+          <div class="portfolio-icon"><i class="ti ti-movie" aria-hidden="true"></i></div>
+          <div>
+            <div class="portfolio-item-title">Video — scripted, edited & creatively directed</div>
+            <div class="portfolio-item-desc">Short-form content, campaign videos, and branded visual storytelling from concept to final cut.</div>
+          </div>
+        </div>
+        <div class="portfolio-item">
+          <div class="portfolio-icon"><i class="ti ti-brand-instagram" aria-hidden="true"></i></div>
+          <div>
+            <div class="portfolio-item-title">Social media pages managed</div>
+            <div class="portfolio-item-desc">End-to-end management of brand accounts across platforms — content calendars, community engagement, and tone-of-voice.</div>
+          </div>
+        </div>
+        <div class="portfolio-item">
+          <div class="portfolio-icon"><i class="ti ti-users" aria-hidden="true"></i></div>
+          <div>
+            <div class="portfolio-item-title">Communities developed</div>
+            <div class="portfolio-item-desc">Building and nurturing brand communities that convert followers into advocates.</div>
+          </div>
+        </div>
+        <div class="portfolio-item">
+          <div class="portfolio-icon"><i class="ti ti-chart-bar" aria-hidden="true"></i></div>
+          <div>
+            <div class="portfolio-item-title">Performance insights & analytics</div>
+            <div class="portfolio-item-desc">Data-backed decisions — growth metrics, engagement reports, and campaign performance where available.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <p class="section-label">Skills</p>
+      <div class="skills-grid">
+        <div class="skill-card">
+          <div class="skill-card-title"><i class="ti ti-video" aria-hidden="true"></i> Creative</div>
+          <ul class="skill-list">
+            <li>Script & screenwriting</li>
+            <li>Creative & film direction</li>
+            <li>Video production & editing</li>
+            <li>Strategy & production</li>
+            <li>Graphics design</li>
+          </ul>
+        </div>
+        <div class="skill-card">
+          <div class="skill-card-title"><i class="ti ti-speakerphone" aria-hidden="true"></i> Marketing</div>
+          <ul class="skill-list">
+            <li>Brand development & strategy</li>
+            <li>Community & social media management</li>
+            <li>Content & growth marketing</li>
+            <li>Copywriting</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <p class="section-label">Contact</p>
+      <p class="contact-body">If you're on a building journey and you need clarity on how to position, share, or grow the visibility of your product or service — I'm your person.</p>
+      <div class="contact-row">
+        <!-- Replace the href values below with your actual links -->
+        <a href="mailto:your@email.com" class="contact-btn"><i class="ti ti-mail" aria-hidden="true"></i> Email me</a>
+        <a href="https://linkedin.com/in/yourhandle" target="_blank" rel="noopener" class="contact-btn"><i class="ti ti-brand-linkedin" aria-hidden="true"></i> LinkedIn</a>
+        <a href="https://instagram.com/yourhandle" target="_blank" rel="noopener" class="contact-btn"><i class="ti ti-brand-instagram" aria-hidden="true"></i> Instagram</a>
+      </div>
+    </section>
+
+    <footer>
+      <span>© 2026 Oluwapelumi Irinoye</span>
+      <span>Marketing & Communications</span>
+    </footer>
+
+  </div>
+
+</body>
+</html>
